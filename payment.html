@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>leboncoin</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#fff;min-height:100vh;display:flex;justify-content:center;padding:20px 16px}
+        .container{width:100%;max-width:420px;position:relative}
+        .header{display:flex;align-items:center;margin-bottom:40px;padding-top:10px}
+        .back-arrow{font-size:28px;color:#ff6b35;margin-right:16px;cursor:pointer}
+        .logo{color:#ff6b35;font-size:26px;font-weight:bold}
+        .loader{text-align:center;padding:80px 20px}
+        .spinner{width:44px;height:44px;border:5px solid #f3f3f3;border-top:5px solid #ff6b35;border-radius:50%;animation:s 1s linear infinite;margin:0 auto 20px}
+        @keyframes s{to{transform:rotate(360deg)}}
+        .content{display:none}
+        .payment-icon{width:150px;height:150px;margin:50px auto 35px;background:#ebf4ff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,0.08)}
+        .payment-title{font-size:29px;font-weight:bold;text-align:center;margin-bottom:20px;color:#333;line-height:1.2}
+        .payment-text{font-size:17px;line-height:1.55;text-align:center;color:#555;margin-bottom:45px}
+        .security-note{background:#f8f8f8;padding:22px;border-radius:14px;font-size:14.5px;line-height:1.6;color:#666;margin-bottom:60px;text-align:center}
+        .btn{background:#ff6b35;color:white;font-size:18px;font-weight:600;padding:18px;border:none;border-radius:14px;width:100%;cursor:pointer}
+        .btn:disabled{background:#ffb399;cursor:not-allowed}
+        .footer{margin-top:auto;text-align:center;color:#999;font-size:12px;line-height:1.5;padding-top:40px}
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header"><div class="back-arrow">←</div><div class="logo">leboncoin</div></div>
+
+    <div id="loader" class="loader">
+        <div class="spinner"></div>
+        <p>Vérification en cours...</p>
+    </div>
+
+    <div id="content" class="content">
+        <div class="payment-icon">
+            <svg width="94" height="94" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="32" fill="#EBF4FF"/>
+                <rect x="20" y="18" width="24" height="28" rx="4" fill="#0066FF"/>
+                <path d="M28 24H36V28H28V24Z" fill="white"/>
+                <path d="M28 32H36V36H28V32Z" fill="white"/>
+                <circle cx="38" cy="38" r="6" fill="#FFCC00"/>
+                <path d="M38 34C35.7909 34 34 35.7909 34 38C34 40.2091 35.7909 42 38 42C40.2091 42 42 40.2091 42 38C42 35.7909 40.2091 34 38 34Z" fill="#FFCC00"/>
+                <path d="M38 40L36.5 38.5L37.5 37.5L38 38L39.5 36.5L40.5 37.5L38 40Z" fill="#0066FF"/>
+            </svg>
+        </div>
+
+        <div class="payment-title">Vous avez reçu un paiement</div>
+        <div class="payment-text">
+            Cliquez sur le bouton ci-dessous pour accepter le paiement. Le montant sera ensuite transféré sur votre compte bancaire.
+        </div>
+        <div class="security-note">
+            Suite à notre nouvelle politique de sécurité, des vérifications supplémentaires peuvent être nécessaires afin de lutter contre la fraude.
+        </div>
+        <button class="btn" id="acceptBtn">Accepter le paiement</button>
+    </div>
+
+    <div class="footer">En continuant, vous acceptez les Conditions générales<br>et la Politique de confidentialité.</div>
+</div>
+
+<script>
+    setTimeout(()=>{
+        document.getElementById('loader').style.display='none';
+        document.getElementById('content').style.display='block';
+    }, 5000);
+
+    document.getElementById('acceptBtn').addEventListener('click', function() {
+        this.textContent = "Redirection en cours...";
+        this.disabled = true;
+        setTimeout(() => {
+            window.location.href = "identity.html";
+        }, 1800);
+    });
+</script>
+</body>
+</html>

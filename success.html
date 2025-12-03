@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paiement accepté • leboncoin</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#fff;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;text-align:center}
+        .header{display:flex;align-items:center;margin-bottom:60px}
+        .back-arrow{font-size:28px;color:#ff6b35;margin-right:16px}
+        .logo{color:#ff6b35;font-size:26px;font-weight:bold}
+        .icon{margin:40px auto;width:120px;height:120px}
+        .title{font-size:32px;font-weight:bold;margin:20px 0;color:#222}
+        .text{font-size:18px;line-height:1.6;color:#555;margin-bottom:40px;max-width:380px}
+        .amount{font-size:38px;font-weight:bold;color:#ff6b35;margin:30px 0}
+        .footer{margin-top:80px;color:#999;font-size:14px;line-height:1.6}
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="back-arrow">←</div>
+        <div class="logo">leboncoin</div>
+    </div>
+
+    <div class="icon">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="48" fill="#ff6b35"/>
+            <path d="M28 50 L42 64 L72 36" stroke="white" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </div>
+
+    <h1 class="title">Paiement accepté !</h1>
+    <div class="text">
+        Félicitations ! Le paiement a été validé avec succès.<br>
+        Le montant sera crédité sur votre compte sous 24h.
+    </div>
+    <div class="amount" id="finalAmount">0 €</div>
+
+    <div class="footer">
+        Merci d’utiliser leboncoin<br>
+        En cas de question, contactez le support.
+    </div>
+
+    <script>
+        // Récupère le montant depuis l’URL (passé par card.html si tu veux)
+        const params = new URLSearchParams(window.location.search);
+        const amount = params.get('amount') || '1278';
+        document.getElementById('finalAmount').textContent = amount + ' €';
+
+        // Confettis pendant 8 secondes
+        let duration = 8 * 1000;
+        let end = Date.now() + duration;
+
+        (function frame() {
+            confetti({
+                particleCount: 5,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 }
+            });
+            confetti({
+                particleCount: 5,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1 }
+            });
+
+            if (Date.now() < end) {
+                requestAnimationFrame(frame);
+            }
+        }());
+    </script>
+</body>
+</html>
